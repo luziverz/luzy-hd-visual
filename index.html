@@ -4,570 +4,526 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LUZYVERZ CLARITY</title>
+<title>LUZYVERZ — Clarity AI</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@upscalerjs/default-model@latest/dist/umd/index.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/upscaler@latest/dist/browser/umd/upscaler.min.js"></script>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
 
-:root {
-  --purple: #a855f7;
-  --light: #c084fc;
-  --bg: #09070e;
-  --panel: #14101d;
-  --border: #30213f;
-  --muted: #91869d;
+:root{
+ --bg:#09080d;
+ --panel:#111016;
+ --panel2:#17141e;
+ --purple:#9b72d8;
+ --purple2:#7545b4;
+ --text:#f5f1fa;
+ --muted:#8b8495;
+ --line:rgba(255,255,255,.075);
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ background:var(--bg);
+ color:var(--text);
+ font-family:'DM Sans',sans-serif;
+ min-height:100vh;
 }
 
-body {
-  background: var(--bg);
-  color: white;
-  font-family: Inter, Arial, sans-serif;
-  min-height: 100vh;
+body:before{
+ content:"";
+ position:fixed;
+ width:500px;height:500px;
+ background:radial-gradient(circle,rgba(120,68,180,.12),transparent 70%);
+ top:-250px;left:50%;
+ transform:translateX(-50%);
+ pointer-events:none;
+ z-index:-1;
 }
 
-button, select {
-  font-family: inherit;
+.nav{
+ height:76px;
+ border-bottom:1px solid var(--line);
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:0 7%;
 }
 
-header {
-  height: 72px;
-  padding: 0 6%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  border-bottom: 1px solid #261a32;
-  background: rgba(9,7,14,.95);
+.brand{
+ font-family:'Outfit',sans-serif;
+ font-size:19px;
+ font-weight:800;
+ letter-spacing:1.5px;
 }
 
-.logo {
-  font-size: 19px;
-  font-weight: 900;
-  letter-spacing: 2px;
+.brand span{color:var(--purple)}
+
+.nav-right{
+ font-size:11px;
+ color:#a99fb5;
+ letter-spacing:2px;
 }
 
-.logo span {
-  color: var(--light);
+.main{
+ max-width:1050px;
+ margin:0 auto;
+ padding:65px 22px 50px;
 }
 
-.header-right {
-  font-size: 9px;
-  letter-spacing: 2px;
-  color: #a89bb5;
+.hero{text-align:center;margin-bottom:45px}
+
+.tag{
+ display:inline-block;
+ border:1px solid rgba(155,114,216,.25);
+ background:rgba(155,114,216,.07);
+ color:#c5a6f0;
+ border-radius:30px;
+ padding:8px 15px;
+ font-size:10px;
+ letter-spacing:2px;
+ margin-bottom:20px;
 }
 
-.hero {
-  text-align: center;
-  padding: 65px 18px 40px;
-  position: relative;
-  overflow: hidden;
+h1{
+ font-family:'Outfit',sans-serif;
+ font-size:clamp(35px,7vw,58px);
+ line-height:1.08;
+ letter-spacing:-2px;
+ font-weight:700;
 }
 
-.hero:before {
-  content: "";
-  position: absolute;
-  width: 280px;
-  height: 200px;
-  background: #7826b5;
-  filter: blur(120px);
-  opacity: .22;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
+h1 span{
+ background:linear-gradient(100deg,#c9a9fa,#8654c5);
+ -webkit-background-clip:text;
+ color:transparent;
 }
 
-.hero-content {
-  position: relative;
+.hero p{
+ color:var(--muted);
+ font-size:13px;
+ line-height:1.8;
+ max-width:470px;
+ margin:16px auto 0;
 }
 
-.hero-tag {
-  display: inline-block;
-  color: #d8b4fe;
-  background: #251333;
-  border: 1px solid #57326e;
-  padding: 9px 16px;
-  border-radius: 30px;
-  font-size: 9px;
-  letter-spacing: 2px;
-  margin-bottom: 23px;
+.workspace{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:17px;
 }
 
-.hero h1 {
-  font-size: clamp(35px,8vw,62px);
-  font-weight: 900;
-  letter-spacing: -3px;
+.card{
+ background:linear-gradient(145deg,#15121c,#100e15);
+ border:1px solid var(--line);
+ border-radius:18px;
+ padding:23px;
+ min-width:0;
 }
 
-.hero h1 span {
-  background: linear-gradient(100deg,#c084fc,#9333ea,#e879f9);
-  -webkit-background-clip: text;
-  color: transparent;
+.card-head{
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ margin-bottom:20px;
 }
 
-.hero p {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.9;
-  margin-top: 15px;
+.card-title{
+ font-family:'Outfit',sans-serif;
+ font-size:15px;
+ font-weight:600;
 }
 
-.container {
-  max-width: 850px;
-  margin: auto;
-  padding: 10px 16px 50px;
+.card-number{
+ color:#776b87;
+ font-size:10px;
+ letter-spacing:1px;
 }
 
-.panel {
-  background: linear-gradient(145deg,#181220,#100d16);
-  border: 1px solid var(--border);
-  border-radius: 17px;
-  padding: 21px;
-  margin-bottom: 16px;
+.dropzone{
+ min-height:290px;
+ border:1px dashed rgba(174,133,225,.3);
+ border-radius:13px;
+ background:rgba(255,255,255,.015);
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ padding:20px;
+ cursor:pointer;
+ transition:.25s;
 }
 
-.section-title {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  margin-bottom: 19px;
+.dropzone:hover{
+ border-color:#a47bdc;
+ background:rgba(155,114,216,.05);
 }
 
-.section-title span {
-  color: var(--light);
-  margin-right: 8px;
+.upload-icon{
+ width:55px;height:55px;
+ border-radius:16px;
+ background:rgba(155,114,216,.12);
+ border:1px solid rgba(155,114,216,.2);
+ display:grid;
+ place-items:center;
+ font-size:23px;
+ margin-bottom:17px;
 }
 
-.tabs {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 18px;
+.dropzone strong{
+ font-family:'Outfit',sans-serif;
+ font-size:15px;
 }
 
-.tab {
-  flex: 1;
-  padding: 13px;
-  background: #1b1622;
-  color: #93879f;
-  border: 1px solid #382a46;
-  border-radius: 10px;
-  font-size: 11px;
-  font-weight: 700;
-  cursor: pointer;
+.dropzone p{
+ color:var(--muted);
+ font-size:11px;
+ margin-top:9px;
+ line-height:1.7;
 }
 
-.tab.active {
-  background: #351c4b;
-  border-color: var(--purple);
-  color: #e9d5ff;
+#fileInput{display:none}
+
+.image-area{
+ width:100%;
+ height:290px;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ overflow:hidden;
+ border-radius:13px;
+ background:#09080d;
+ border:1px solid var(--line);
 }
 
-.upload {
-  display: block;
-  padding: 40px 15px;
-  text-align: center;
-  border: 1px dashed #75439a;
-  border-radius: 14px;
-  background: linear-gradient(145deg,#21152c,#130e1b);
-  cursor: pointer;
-  transition: .3s;
+.image-area img{
+ max-width:100%;
+ max-height:100%;
+ object-fit:contain;
 }
 
-.upload:hover {
-  border-color: #d8b4fe;
-  background: #251832;
+.button{
+ width:100%;
+ padding:14px;
+ border-radius:10px;
+ border:1px solid transparent;
+ background:linear-gradient(110deg,#8054bd,#a47bdc);
+ color:white;
+ font-family:'DM Sans',sans-serif;
+ font-size:12px;
+ font-weight:700;
+ letter-spacing:.5px;
+ cursor:pointer;
+ transition:.2s;
+ margin-top:17px;
 }
 
-.upload-icon {
-  font-size: 35px;
-  color: #c084fc;
-  margin-bottom: 15px;
+.button:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+
+.button.secondary{
+ background:#211b2b;
+ border-color:var(--line);
+ color:#c9bdd8;
 }
 
-.upload h3 {
-  font-size: 13px;
-  margin-bottom: 9px;
+.result-empty{
+ height:290px;
+ border-radius:13px;
+ background:#0c0a10;
+ border:1px solid var(--line);
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ flex-direction:column;
+ color:#62596c;
+ gap:12px;
 }
 
-.upload p {
-  color: #92869d;
-  font-size: 10px;
-  line-height: 1.8;
+.result-empty .spark{font-size:30px;color:#8b69b7}
+
+.result-image{
+ display:none;
+ width:100%;
+ height:290px;
+ border-radius:13px;
+ object-fit:contain;
+ background:#09080d;
+ border:1px solid var(--line);
 }
 
-.upload input {
-  display: none;
+.result-label{
+ color:#a58bc5;
+ font-size:10px;
+ letter-spacing:1.5px;
+ margin-top:15px;
 }
 
-.file-name {
-  color: #d8b4fe;
-  font-size: 10px;
-  margin-top: 13px;
-  overflow-wrap: anywhere;
+.progress-wrap{
+ height:3px;
+ background:#2a2234;
+ border-radius:10px;
+ margin-top:15px;
+ overflow:hidden;
 }
 
-.settings {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
+.progress{
+ height:100%;
+ width:0%;
+ background:linear-gradient(90deg,#8054bd,#d4b4ff);
+ transition:width .3s;
 }
 
-.setting {
-  background: #1b1622;
-  border: 1px solid #382a46;
-  border-radius: 11px;
-  padding: 14px;
+.status{
+ color:var(--muted);
+ font-size:11px;
+ margin-top:10px;
+ min-height:16px;
 }
 
-.setting label {
-  display: block;
-  font-size: 10px;
-  color: #b4a6c0;
-  margin-bottom: 11px;
+.info{
+ margin-top:22px;
+ padding:17px;
+ background:rgba(155,114,216,.045);
+ border:1px solid rgba(155,114,216,.12);
+ border-radius:12px;
+ color:#a99db7;
+ font-size:11px;
+ line-height:1.8;
 }
 
-.setting select {
-  width: 100%;
-  padding: 11px;
-  border: 1px solid #463451;
-  background: #100d16;
-  color: white;
-  border-radius: 8px;
-  outline: none;
-  font-size: 11px;
+.info strong{color:#d1b6f4}
+
+.footer{
+ border-top:1px solid var(--line);
+ margin-top:55px;
+ padding:25px 10px;
+ text-align:center;
+ color:#71697b;
+ font-size:10px;
+ letter-spacing:2px;
 }
 
-.main-btn {
-  width: 100%;
-  margin-top: 19px;
-  padding: 16px;
-  border: 0;
-  border-radius: 10px;
-  background: linear-gradient(100deg,#9333ea,#c026d3);
-  color: white;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 1px;
-  cursor: pointer;
-  box-shadow: 0 5px 25px #9224b52b;
-}
+.footer span{color:#ad88e2}
 
-.main-btn:disabled {
-  opacity: .5;
-  cursor: wait;
-}
-
-.status {
-  text-align: center;
-  font-size: 10px;
-  color: #c084fc;
-  margin-top: 14px;
-  line-height: 1.7;
-}
-
-.preview {
-  display: none;
-}
-
-.preview-media {
-  width: 100%;
-  max-height: 450px;
-  object-fit: contain;
-  border-radius: 11px;
-  background: black;
-}
-
-.result-info {
-  color: #a99bb3;
-  font-size: 10px;
-  line-height: 1.8;
-  margin-top: 12px;
-}
-
-.download {
-  display: block;
-  text-align: center;
-  padding: 15px;
-  border: 1px solid #7845a1;
-  background: #281735;
-  color: #e9d5ff;
-  border-radius: 10px;
-  text-decoration: none;
-  font-size: 11px;
-  font-weight: 800;
-  margin-top: 16px;
-}
-
-.warning {
-  background: #1c1422;
-  border: 1px solid #473050;
-  border-radius: 11px;
-  padding: 14px;
-  color: #b6a6c1;
-  font-size: 10px;
-  line-height: 1.9;
-  margin-top: 17px;
-}
-
-.warning strong {
-  color: #d8b4fe;
-}
-
-footer {
-  border-top: 1px solid #261a32;
-  text-align: center;
-  padding: 32px 15px;
-}
-
-footer h3 {
-  font-size: 14px;
-  letter-spacing: 4px;
-}
-
-footer p {
-  font-size: 9px;
-  color: #766a80;
-  letter-spacing: 2px;
-  margin-top: 10px;
-}
-
-@media(max-width:500px) {
-  header {
-    padding: 0 19px;
-  }
-
-  .logo {
-    font-size: 16px;
-  }
-
-  .panel {
-    padding: 16px;
-  }
-
-  .hero {
-    padding-top: 50px;
-  }
+@media(max-width:700px){
+ .nav{height:65px;padding:0 20px}
+ .main{padding:45px 15px 30px}
+ .workspace{grid-template-columns:1fr}
+ .hero{margin-bottom:32px}
+ .card{padding:18px}
+ .nav-right{font-size:9px}
 }
 </style>
 </head>
 
 <body>
 
-<header>
-  <div class="logo">LUZY<span>VERZ.</span></div>
-  <div class="header-right">BY LUZYVERZ</div>
-</header>
+<nav class="nav">
+ <div class="brand">LUZYVERZ<span>.</span></div>
+ <div class="nav-right">CLARITY AI STUDIO</div>
+</nav>
+
+<main class="main">
 
 <section class="hero">
-  <div class="hero-content">
-    <div class="hero-tag">✦ VISUAL QUALITY STUDIO</div>
-    <h1>LUZYVERZ<br><span>CLARITY.</span></h1>
-    <p>
-      Bring your visuals to a higher resolution.<br>
-      Sharper images. Cleaner videos. Better quality.
-    </p>
-  </div>
+ <div class="tag">✦ &nbsp; INTELLIGENT IMAGE ENHANCEMENT</div>
+ <h1>Every Detail,<br><span>Made Clear.</span></h1>
+ <p>
+ Enhance your images with AI technology.
+ Bring more clarity, sharper details, and a better visual experience.
+ </p>
 </section>
 
-<main class="container">
+<section class="workspace">
 
-  <section class="panel">
+<div class="card">
+ <div class="card-head">
+  <div class="card-title">Original Image</div>
+  <div class="card-number">01 / UPLOAD</div>
+ </div>
 
-    <div class="section-title">
-      <span>01</span> SELECT YOUR MEDIA
-    </div>
+ <label class="dropzone" id="dropzone" for="fileInput">
+  <div class="upload-icon">↥</div>
+  <strong>Upload your image</strong>
+  <p>Choose an image from your device<br>JPG · PNG · WEBP</p>
+ </label>
 
-    <div class="tabs">
-      <button class="tab active" id="imageTab"
-        onclick="switchMode('image')">▧ PHOTO</button>
+ <div class="image-area" id="originalArea">
+  <img id="original" alt="Original image">
+ </div>
 
-      <button class="tab" id="videoTab"
-        onclick="switchMode('video')">▷ VIDEO</button>
-    </div>
+ <input type="file" id="fileInput" accept="image/*">
 
-    <label class="upload" for="fileInput">
-      <div class="upload-icon">✧</div>
-      <h3>Choose Your File</h3>
-      <p>
-        Click here to upload your media<br>
-        Select an image or video from your device
-      </p>
-      <div class="file-name" id="fileName"></div>
-      <input type="file" id="fileInput" accept="image/*">
-    </label>
+ <button class="button secondary" id="chooseBtn">
+  SELECT IMAGE
+ </button>
+</div>
 
-  </section>
+<div class="card">
+ <div class="card-head">
+  <div class="card-title">Enhanced Result</div>
+  <div class="card-number">02 / RESULT</div>
+ </div>
 
-  <section class="panel">
+ <div class="result-empty" id="resultEmpty">
+  <div class="spark">✧</div>
+  <span style="font-size:11px">Your enhanced image will appear here</span>
+ </div>
 
-    <div class="section-title">
-      <span>02</span> ENHANCEMENT SETTINGS
-    </div>
+ <img class="result-image" id="result" alt="Enhanced image">
 
-    <div class="settings">
+ <div class="result-label">AI UPSCALE · 2X</div>
 
-      <div class="setting">
-        <label>UPSCALE QUALITY</label>
-        <select id="scale">
-          <option value="2">2X HD</option>
-          <option value="3">3X UHD</option>
-          <option value="4">4X ULTRA</option>
-        </select>
-      </div>
+ <div class="progress-wrap">
+  <div class="progress" id="progress"></div>
+ </div>
 
-      <div class="setting">
-        <label>SHARPNESS</label>
-        <select id="sharpness">
-          <option value="0">Natural</option>
-          <option value="0.3">Low</option>
-          <option value="0.6" selected>Medium</option>
-          <option value="1">High</option>
-        </select>
-      </div>
+ <div class="status" id="status">Waiting for image...</div>
 
-    </div>
+ <button class="button" id="enhanceBtn" disabled>
+  ✦ &nbsp; ENHANCE IMAGE
+ </button>
 
-    <button class="main-btn" id="enhanceBtn" onclick="enhance()">
-      ✦ ENHANCE QUALITY
-    </button>
+ <button class="button secondary" id="downloadBtn" disabled>
+  ↓ &nbsp; DOWNLOAD RESULT
+ </button>
+</div>
 
-    <div class="status" id="status">
-      Ready to process your media.
-    </div>
+</section>
 
-    <div class="warning">
-      <strong>ⓘ INFORMATION</strong><br>
-      Browser processing enlarges and sharpens media.
-      It does not reconstruct missing details like a trained
-      AI super-resolution model. Video export is WebM and
-      may not work in every mobile browser.
-    </div>
+<div class="info">
+ <strong>✦ About Clarity AI</strong><br>
+ Image enhancement is processed in your browser using an open-source AI model.
+ Internet access is required to load the AI engine. Processing speed depends on your device.
+ </div>
 
-  </section>
-
-  <section class="panel preview" id="preview">
-
-    <div class="section-title">
-      <span>03</span> YOUR HD RESULT
-    </div>
-
-    <div id="resultArea"></div>
-
-    <div class="result-info" id="resultInfo"></div>
-
-    <a class="download" id="downloadBtn" href="#">
-      ↓ DOWNLOAD RESULT
-    </a>
-
-  </section>
+<footer class="footer">
+ DESIGNED WITH PRECISION &nbsp; · &nbsp; <span>BY LUZYVERZ</span>
+</footer>
 
 </main>
 
-<footer>
-  <h3>LUZYVERZ</h3>
-  <p>CREATED WITH PRECISION © 2026</p>
-  <p>BY: LUZYVERZ</p>
-</footer>
-
 <script>
+const fileInput=document.getElementById("fileInput");
+const original=document.getElementById("original");
+const result=document.getElementById("result");
+const originalArea=document.getElementById("originalArea");
+const dropzone=document.getElementById("dropzone");
+const enhanceBtn=document.getElementById("enhanceBtn");
+const downloadBtn=document.getElementById("downloadBtn");
+const statusText=document.getElementById("status");
+const progress=document.getElementById("progress");
 
-let mode = "image";
-let selectedFile = null;
-let resultURL = null;
-let busy = false;
+let upscaler=null;
+let currentFile=null;
 
-const fileInput = document.getElementById("fileInput");
-const statusText = document.getElementById("status");
-const enhanceBtn = document.getElementById("enhanceBtn");
-
-function switchMode(type) {
-
-  if (busy) return;
-
-  mode = type;
-
-  document.getElementById("imageTab").classList.toggle(
-    "active", type === "image"
-  );
-
-  document.getElementById("videoTab").classList.toggle(
-    "active", type === "video"
-  );
-
-  fileInput.value = "";
-  selectedFile = null;
-
-  document.getElementById("fileName").textContent = "";
-
-  fileInput.accept = type === "image"
-    ? "image/*"
-    : "video/*";
-
-  document.getElementById("preview").style.display = "none";
-
-  statusText.textContent = "Ready to process your media.";
+function setStatus(message,value){
+ statusText.textContent=message;
+ progress.style.width=value+"%";
 }
 
-fileInput.addEventListener("change", function() {
+function chooseFile(){
+ fileInput.click();
+}
 
-  const file = this.files[0];
+document.getElementById("chooseBtn").addEventListener("click",chooseFile);
 
-  if (!file) return;
+fileInput.addEventListener("change",function(){
+ const file=this.files[0];
+ if(!file)return;
 
-  const valid = mode === "image"
-    ? file.type.startsWith("image/")
-    : file.type.startsWith("video/");
+ if(!file.type.startsWith("image/")){
+  setStatus("Please select a valid image.",0);
+  return;
+ }
 
-  if (!valid) {
-    alert("File tidak sesuai dengan mode.");
-    this.value = "";
-    return;
-  }
+ currentFile=file;
+ const url=URL.createObjectURL(file);
 
-  selectedFile = file;
+ original.src=url;
+ originalArea.style.display="flex";
+ dropzone.style.display="none";
 
-  document.getElementById("fileName").textContent =
-    "✓ " + file.name;
+ result.style.display="none";
+ document.getElementById("resultEmpty").style.display="flex";
 
-  document.getElementById("preview").style.display = "none";
-
-  statusText.textContent = "File successfully selected.";
-
+ enhanceBtn.disabled=false;
+ downloadBtn.disabled=true;
+ setStatus("Image ready for enhancement.",0);
 });
 
-function enhance() {
+async function loadAI(){
+ if(upscaler)return upscaler;
 
-  if (busy) return;
+ setStatus("Loading AI engine...",10);
 
-  if (!selectedFile) {
-    alert("Upload gambar atau video terlebih dahulu.");
-    return;
-  }
+ if(!window.tf || !window.Upscaler || !window.DefaultUpscalerJSModel){
+  throw new Error("AI library unavailable. Check your internet connection.");
+ }
 
-  if (mode === "image") {
-    enhanceImage();
-  } else {
-    enhanceVideo();
-  }
+ await tf.ready();
+
+ upscaler=new Upscaler({
+  model:DefaultUpscalerJSModel
+ });
+
+ return upscaler;
 }
 
-function setBusy(value) {
-  busy = value;
-  enhanceBtn.disabled = value;
-  enhanceBtn.textContent = value
-    ? "PROCESSING..."
-    : "✦ ENHANCE QUALITY";
-}
+enhanceBtn.addEventListener("click",async()=>{
+ if(!currentFile)return;
 
-function showResult(url, type, info, filename) {
+ enhanceBtn.disabled=true;
+ downloadBtn.disabled=true;
 
-  if (resultURL) URL.revokeObjectURL(resultURL);
+ try{
+  const ai=await loadAI();
 
-  resultURL = url;
+  setStatus("Analyzing image...",20);
+
+  const output=await ai.upscale(original,{
+   patchSize:64,
+   progress:p=>{
+    setStatus("Enhancing image... "+Math.round(p*100)+"%",20+p*75);
+   }
+  });
+
+  result.src=output;
+  result.style.display="block";
+  document.getElementById("resultEmpty").style.display="none";
+
+  setStatus("Enhancement complete.",100);
+  downloadBtn.disabled=false;
+
+ }catch(error){
+  console.error(error);
+  setStatus("Error: "+error.message,0);
+  alert("AI could not process this image. Please try again with a smaller photo.");
+ }finally{
+  enhanceBtn.disabled=false;
+ }
+});
+
+downloadBtn.addEventListener("click",()=>{
+ if(!result.src)return;
+
+ const a=document.createElement("a");
+ a.href=result.src;
+ a.download="LUZYVERZ-CLARITY-AI.png";
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+});
+</script>
+
+</body>
+</html>
+resultURL = url;
 
   const area = document.getElementById("resultArea");
   area.replaceChildren();
