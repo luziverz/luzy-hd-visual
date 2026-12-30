@@ -4,319 +4,468 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LUZYVERZ — Clarity AI</title>
+<title>LUZYVERZ AI UPSCALER</title>
 
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@upscalerjs/default-model@latest/dist/umd/index.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/upscaler@latest/dist/browser/umd/upscaler.min.js"></script>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root{
- --bg:#09080d;
- --panel:#111016;
- --panel2:#17141e;
- --purple:#9b72d8;
- --purple2:#7545b4;
- --text:#f5f1fa;
- --muted:#8b8495;
- --line:rgba(255,255,255,.075);
+ --bg:#090710;
+ --panel:#12101b;
+ --panel2:#191525;
+ --purple:#9b70e0;
+ --purple2:#7544bd;
+ --text:#f5f1fc;
+ --muted:#898197;
+ --border:rgba(255,255,255,.08);
 }
 
 *{box-sizing:border-box;margin:0;padding:0}
 
 body{
- background:var(--bg);
+ background:
+ radial-gradient(ellipse at 50% -20%,#29163e 0%,transparent 55%),
+ var(--bg);
  color:var(--text);
- font-family:'DM Sans',sans-serif;
+ font-family:Inter,Arial,sans-serif;
  min-height:100vh;
 }
 
-body:before{
- content:"";
- position:fixed;
- width:500px;height:500px;
- background:radial-gradient(circle,rgba(120,68,180,.12),transparent 70%);
- top:-250px;left:50%;
- transform:translateX(-50%);
- pointer-events:none;
- z-index:-1;
-}
+button,input{font:inherit}
 
 .nav{
- height:76px;
- border-bottom:1px solid var(--line);
+ height:70px;
+ padding:0 6%;
  display:flex;
  align-items:center;
  justify-content:space-between;
- padding:0 7%;
+ border-bottom:1px solid var(--border);
+ background:rgba(10,8,17,.8);
 }
 
-.brand{
- font-family:'Outfit',sans-serif;
- font-size:19px;
+.logo{
+ font-size:18px;
  font-weight:800;
  letter-spacing:1.5px;
 }
 
-.brand span{color:var(--purple)}
+.logo span{color:var(--purple)}
 
-.nav-right{
- font-size:11px;
- color:#a99fb5;
- letter-spacing:2px;
-}
-
-.main{
- max-width:1050px;
- margin:0 auto;
- padding:65px 22px 50px;
-}
-
-.hero{text-align:center;margin-bottom:45px}
-
-.tag{
- display:inline-block;
- border:1px solid rgba(155,114,216,.25);
- background:rgba(155,114,216,.07);
- color:#c5a6f0;
- border-radius:30px;
- padding:8px 15px;
+.live{
+ color:#b89be7;
  font-size:10px;
  letter-spacing:2px;
- margin-bottom:20px;
+ display:flex;
+ align-items:center;
+ gap:8px;
+}
+
+.dot{
+ width:7px;height:7px;
+ border-radius:50%;
+ background:#a77be9;
+ box-shadow:0 0 10px #a77be9;
+}
+
+main{
+ max-width:1050px;
+ margin:auto;
+ padding:45px 18px 60px;
+}
+
+.hero{text-align:center;margin-bottom:35px}
+
+.eyebrow{
+ display:inline-block;
+ padding:8px 14px;
+ border-radius:30px;
+ background:#21172f;
+ border:1px solid #493263;
+ color:#c7a8f4;
+ font-size:10px;
+ letter-spacing:2px;
+ margin-bottom:18px;
 }
 
 h1{
- font-family:'Outfit',sans-serif;
- font-size:clamp(35px,7vw,58px);
- line-height:1.08;
+ font-size:clamp(30px,6vw,46px);
  letter-spacing:-2px;
- font-weight:700;
+ line-height:1.15;
 }
 
 h1 span{
- background:linear-gradient(100deg,#c9a9fa,#8654c5);
- -webkit-background-clip:text;
- color:transparent;
+ color:#b28be9;
 }
 
 .hero p{
  color:var(--muted);
- font-size:13px;
+ font-size:12px;
  line-height:1.8;
- max-width:470px;
- margin:16px auto 0;
+ max-width:520px;
+ margin:13px auto 0;
 }
 
-.workspace{
+.steps{
  display:grid;
- grid-template-columns:1fr 1fr;
- gap:17px;
+ grid-template-columns:repeat(3,1fr);
+ gap:10px;
+ margin-bottom:18px;
+}
+
+.step{
+ padding:14px 10px;
+ border:1px solid var(--border);
+ background:var(--panel);
+ border-radius:12px;
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+
+.step.active{
+ border-color:#7652a9;
+ background:#1c1528;
+}
+
+.step-num{
+ width:27px;height:27px;
+ border-radius:9px;
+ background:#302143;
+ color:#c9a9f4;
+ display:grid;
+ place-items:center;
+ font-size:11px;
+ font-weight:700;
+}
+
+.step strong{
+ font-size:11px;
+ display:block;
+}
+
+.step small{
+ display:block;
+ font-size:9px;
+ color:var(--muted);
+ margin-top:4px;
 }
 
 .card{
- background:linear-gradient(145deg,#15121c,#100e15);
- border:1px solid var(--line);
- border-radius:18px;
- padding:23px;
- min-width:0;
+ background:linear-gradient(145deg,#171321,#100e17);
+ border:1px solid var(--border);
+ border-radius:16px;
+ padding:22px;
+ margin-bottom:15px;
+ box-shadow:0 15px 45px rgba(0,0,0,.16);
 }
 
 .card-head{
  display:flex;
- align-items:center;
  justify-content:space-between;
- margin-bottom:20px;
-}
-
-.card-title{
- font-family:'Outfit',sans-serif;
- font-size:15px;
- font-weight:600;
-}
-
-.card-number{
- color:#776b87;
- font-size:10px;
- letter-spacing:1px;
-}
-
-.dropzone{
- min-height:290px;
- border:1px dashed rgba(174,133,225,.3);
- border-radius:13px;
- background:rgba(255,255,255,.015);
- display:flex;
- flex-direction:column;
  align-items:center;
- justify-content:center;
- text-align:center;
- padding:20px;
- cursor:pointer;
- transition:.25s;
-}
-
-.dropzone:hover{
- border-color:#a47bdc;
- background:rgba(155,114,216,.05);
-}
-
-.upload-icon{
- width:55px;height:55px;
- border-radius:16px;
- background:rgba(155,114,216,.12);
- border:1px solid rgba(155,114,216,.2);
- display:grid;
- place-items:center;
- font-size:23px;
  margin-bottom:17px;
 }
 
-.dropzone strong{
- font-family:'Outfit',sans-serif;
- font-size:15px;
+.card-head h2{
+ font-size:14px;
+ font-weight:700;
 }
 
-.dropzone p{
+.card-head span{
+ color:#8e79aa;
+ font-size:9px;
+ letter-spacing:1.5px;
+}
+
+.upload{
+ min-height:185px;
+ border:1px dashed #63448a;
+ border-radius:13px;
+ background:rgba(133,86,190,.045);
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ text-align:center;
+ cursor:pointer;
+ padding:20px;
+ transition:.2s;
+}
+
+.upload:hover,.upload.drag{
+ background:rgba(133,86,190,.12);
+ border-color:#b18be8;
+}
+
+.upload-icon{
+ width:48px;height:48px;
+ border-radius:14px;
+ display:grid;
+ place-items:center;
+ background:#281c38;
+ color:#c5a1f4;
+ font-size:24px;
+ margin-bottom:13px;
+}
+
+.upload strong{font-size:13px}
+.upload p{
+ font-size:10px;
  color:var(--muted);
- font-size:11px;
- margin-top:9px;
+ margin-top:8px;
  line-height:1.7;
 }
 
 #fileInput{display:none}
 
-.image-area{
- width:100%;
- height:290px;
- display:none;
- align-items:center;
- justify-content:center;
- overflow:hidden;
- border-radius:13px;
- background:#09080d;
- border:1px solid var(--line);
+.url-label{
+ display:block;
+ color:#a99bbd;
+ font-size:10px;
+ margin:17px 0 8px;
 }
 
-.image-area img{
- max-width:100%;
- max-height:100%;
+.url-input{
+ width:100%;
+ border:1px solid var(--border);
+ border-radius:9px;
+ padding:12px;
+ background:#0c0a12;
+ color:#c7b7dc;
+ outline:none;
+ font-size:11px;
+}
+
+.url-input:focus{border-color:#805bb2}
+
+.url-note{
+ color:#777083;
+ font-size:9px;
+ margin-top:7px;
+ line-height:1.6;
+}
+
+.primary,.secondary{
+ border:0;
+ border-radius:9px;
+ padding:13px 17px;
+ cursor:pointer;
+ font-size:11px;
+ font-weight:700;
+ transition:.2s;
+}
+
+.primary{
+ color:white;
+ background:linear-gradient(110deg,#7445b4,#a477df);
+ box-shadow:0 5px 20px rgba(126,75,184,.2);
+}
+
+.primary:hover{filter:brightness(1.13)}
+.primary:disabled{opacity:.4;cursor:not-allowed}
+
+.secondary{
+ color:#d0c0e5;
+ background:#292137;
+ border:1px solid #423251;
+}
+
+.action-row{
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-top:16px;
+}
+
+.action-row button{flex:1}
+
+.process{
+ display:none;
+ margin-top:20px;
+ padding:16px;
+ border:1px solid #38264c;
+ background:#171020;
+ border-radius:12px;
+}
+
+.process-top{
+ display:flex;
+ justify-content:space-between;
+ font-size:10px;
+ color:#c4b2dc;
+}
+
+.bar{
+ height:5px;
+ background:#30243d;
+ border-radius:10px;
+ overflow:hidden;
+ margin-top:13px;
+}
+
+.bar-fill{
+ width:0%;
+ height:100%;
+ background:linear-gradient(90deg,#8052c1,#d2b0ff);
+ transition:width .25s;
+}
+
+.process-info{
+ display:flex;
+ justify-content:space-between;
+ margin-top:10px;
+ font-size:9px;
+ color:var(--muted);
+}
+
+.result-placeholder{
+ min-height:210px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ background:#0d0b12;
+ border:1px solid var(--border);
+ border-radius:12px;
+ color:#71677e;
+ gap:10px;
+ text-align:center;
+ padding:20px;
+}
+
+.result-placeholder b{
+ font-size:30px;
+ color:#9470c1;
+}
+
+.result-placeholder p{
+ font-size:10px;
+ line-height:1.6;
+}
+
+.compare{
+ position:relative;
+ width:100%;
+ height:350px;
+ overflow:hidden;
+ background:#09080d;
+ border-radius:12px;
+ border:1px solid var(--border);
+ display:none;
+}
+
+.compare img{
+ position:absolute;
+ width:100%;
+ height:100%;
  object-fit:contain;
 }
 
-.button{
- width:100%;
- padding:14px;
- border-radius:10px;
- border:1px solid transparent;
- background:linear-gradient(110deg,#8054bd,#a47bdc);
+.compare .after{
+ clip-path:inset(0 50% 0 0);
+}
+
+.divider-line{
+ position:absolute;
+ top:0;bottom:0;
+ left:50%;
+ width:2px;
+ background:white;
+ transform:translateX(-1px);
+ pointer-events:none;
+}
+
+.slider-handle{
+ position:absolute;
+ left:50%;
+ top:50%;
+ width:35px;height:35px;
+ border-radius:50%;
+ background:#a77de0;
+ border:3px solid white;
+ transform:translate(-50%,-50%);
+ display:grid;
+ place-items:center;
  color:white;
- font-family:'DM Sans',sans-serif;
  font-size:12px;
- font-weight:700;
- letter-spacing:.5px;
+ pointer-events:none;
+}
+
+.compare-range{
+ width:100%;
+ margin-top:16px;
+ accent-color:#a77de0;
  cursor:pointer;
- transition:.2s;
+}
+
+.compare-labels{
+ display:flex;
+ justify-content:space-between;
+ font-size:9px;
+ color:#bba5d6;
+ margin-top:8px;
+}
+
+.result-meta{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-top:14px;
+ font-size:10px;
+ color:var(--muted);
+}
+
+.result-meta strong{color:#c5a5ef}
+
+.result-actions{
+ display:flex;
+ gap:10px;
  margin-top:17px;
 }
 
-.button:hover{filter:brightness(1.12);transform:translateY(-1px)}
-.button:disabled{opacity:.4;cursor:not-allowed;transform:none}
-
-.button.secondary{
- background:#211b2b;
- border-color:var(--line);
- color:#c9bdd8;
-}
-
-.result-empty{
- height:290px;
- border-radius:13px;
- background:#0c0a10;
- border:1px solid var(--line);
- display:flex;
- align-items:center;
- justify-content:center;
- flex-direction:column;
- color:#62596c;
- gap:12px;
-}
-
-.result-empty .spark{font-size:30px;color:#8b69b7}
-
-.result-image{
- display:none;
- width:100%;
- height:290px;
- border-radius:13px;
- object-fit:contain;
- background:#09080d;
- border:1px solid var(--line);
-}
-
-.result-label{
- color:#a58bc5;
- font-size:10px;
- letter-spacing:1.5px;
- margin-top:15px;
-}
-
-.progress-wrap{
- height:3px;
- background:#2a2234;
- border-radius:10px;
- margin-top:15px;
- overflow:hidden;
-}
-
-.progress{
- height:100%;
- width:0%;
- background:linear-gradient(90deg,#8054bd,#d4b4ff);
- transition:width .3s;
-}
-
-.status{
- color:var(--muted);
- font-size:11px;
- margin-top:10px;
- min-height:16px;
-}
+.result-actions button{flex:1}
 
 .info{
- margin-top:22px;
- padding:17px;
- background:rgba(155,114,216,.045);
- border:1px solid rgba(155,114,216,.12);
+ border:1px solid #352543;
+ background:#15101e;
  border-radius:12px;
- color:#a99db7;
- font-size:11px;
+ padding:16px;
+ color:#a89bb8;
+ font-size:10px;
  line-height:1.8;
 }
 
-.info strong{color:#d1b6f4}
+.info strong{color:#c6a4ef}
 
-.footer{
- border-top:1px solid var(--line);
- margin-top:55px;
- padding:25px 10px;
+footer{
+ border-top:1px solid var(--border);
  text-align:center;
- color:#71697b;
- font-size:10px;
+ padding:25px 10px;
+ color:#71677e;
+ font-size:9px;
  letter-spacing:2px;
 }
 
-.footer span{color:#ad88e2}
+footer b{color:#b28be9}
 
-@media(max-width:700px){
- .nav{height:65px;padding:0 20px}
- .main{padding:45px 15px 30px}
- .workspace{grid-template-columns:1fr}
- .hero{margin-bottom:32px}
- .card{padding:18px}
- .nav-right{font-size:9px}
+@media(max-width:600px){
+ .nav{padding:0 17px}
+ .logo{font-size:15px}
+ .live{font-size:8px}
+ main{padding:35px 13px}
+ .steps{gap:6px}
+ .step{padding:11px 7px;gap:6px}
+ .step strong{font-size:9px}
+ .step small{font-size:8px}
+ .step-num{width:23px;height:23px}
+ .card{padding:15px}
+ .compare{height:270px}
+ .action-row,.result-actions{flex-direction:column}
 }
 </style>
 </head>
@@ -324,147 +473,248 @@ h1 span{
 <body>
 
 <nav class="nav">
- <div class="brand">LUZYVERZ<span>.</span></div>
- <div class="nav-right">CLARITY AI STUDIO</div>
+ <div class="logo">LUZYVERZ<span>.</span></div>
+ <div class="live"><i class="dot"></i> AI ENGINE READY</div>
 </nav>
 
-<main class="main">
+<main>
 
 <section class="hero">
- <div class="tag">✦ &nbsp; INTELLIGENT IMAGE ENHANCEMENT</div>
- <h1>Every Detail,<br><span>Made Clear.</span></h1>
+ <div class="eyebrow">✦ INTELLIGENT IMAGE TECHNOLOGY</div>
+ <h1>AI Image <span>Upscaler</span></h1>
  <p>
- Enhance your images with AI technology.
- Bring more clarity, sharper details, and a better visual experience.
+ Transform your low-resolution images into sharper,
+ higher-resolution visuals with AI enhancement.
  </p>
 </section>
 
-<section class="workspace">
+<section class="steps">
+ <div class="step active" id="step1">
+  <div class="step-num">1</div>
+  <div><strong>Upload</strong><small>Select image</small></div>
+ </div>
+ <div class="step" id="step2">
+  <div class="step-num">2</div>
+  <div><strong>Prepare</strong><small>Image ready</small></div>
+ </div>
+ <div class="step" id="step3">
+  <div class="step-num">3</div>
+  <div><strong>Upscale</strong><small>AI processing</small></div>
+ </div>
+</section>
 
-<div class="card">
+<section class="card">
  <div class="card-head">
-  <div class="card-title">Original Image</div>
-  <div class="card-number">01 / UPLOAD</div>
+  <h2>01. Upload Image</h2>
+  <span>INPUT IMAGE</span>
  </div>
 
- <label class="dropzone" id="dropzone" for="fileInput">
+ <label class="upload" id="dropzone" for="fileInput">
   <div class="upload-icon">↥</div>
-  <strong>Upload your image</strong>
-  <p>Choose an image from your device<br>JPG · PNG · WEBP</p>
+  <strong>Click or drop your image here</strong>
+  <p>Upload a photo from your device<br>JPG · PNG · WEBP</p>
  </label>
 
- <div class="image-area" id="originalArea">
-  <img id="original" alt="Original image">
+ <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp">
+
+ <div class="action-row">
+  <button class="secondary" id="resetBtn">Reset Image</button>
  </div>
 
- <input type="file" id="fileInput" accept="image/*">
+ <label class="url-label" for="imageUrl">02. Image Preview URL</label>
+ <input class="url-input" id="imageUrl" readonly placeholder="Automatically filled after upload">
 
- <button class="button secondary" id="chooseBtn">
-  SELECT IMAGE
- </button>
-</div>
+ <p class="url-note">
+ This is a local preview address. Your image stays in your browser and is not uploaded to a public server.
+ </p>
 
-<div class="card">
+ <div class="action-row">
+  <button class="primary" id="upscaleBtn" disabled>✦ &nbsp; ENHANCE RESOLUTION</button>
+ </div>
+
+ <div class="process" id="process">
+  <div class="process-top">
+   <strong id="processTitle">Preparing AI engine...</strong>
+   <span id="percent">0%</span>
+  </div>
+  <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+  <div class="process-info">
+   <span id="processStatus">Waiting...</span>
+   <span id="timer">0.0s</span>
+  </div>
+ </div>
+</section>
+
+<section class="card">
  <div class="card-head">
-  <div class="card-title">Enhanced Result</div>
-  <div class="card-number">02 / RESULT</div>
+  <h2>03. Result Preview</h2>
+  <span>ORIGINAL / HD</span>
  </div>
 
- <div class="result-empty" id="resultEmpty">
-  <div class="spark">✧</div>
-  <span style="font-size:11px">Your enhanced image will appear here</span>
+ <div class="result-placeholder" id="placeholder">
+  <b>✧</b>
+  <strong style="font-size:12px">No image processed yet</strong>
+  <p>Upload your image and start AI enhancement<br>to see your result here.</p>
  </div>
 
- <img class="result-image" id="result" alt="Enhanced image">
-
- <div class="result-label">AI UPSCALE · 2X</div>
-
- <div class="progress-wrap">
-  <div class="progress" id="progress"></div>
+ <div class="compare" id="compare">
+  <img id="beforeImg" alt="Original">
+  <img id="afterImg" class="after" alt="Upscaled">
+  <div class="divider-line" id="dividerLine"></div>
+  <div class="slider-handle" id="handle">↔</div>
  </div>
 
- <div class="status" id="status">Waiting for image...</div>
+ <div id="compareControls" style="display:none">
+  <input class="compare-range" id="compareRange" type="range" min="0" max="100" value="50">
+  <div class="compare-labels">
+   <span>ORIGINAL</span>
+   <span>AI UPSCALED</span>
+  </div>
+ </div>
 
- <button class="button" id="enhanceBtn" disabled>
-  ✦ &nbsp; ENHANCE IMAGE
- </button>
+ <div class="result-meta" id="resultMeta" style="display:none">
+  <span>Scale: <strong>2× AI Upscale</strong></span>
+  <span id="dimensions">Resolution: —</span>
+ </div>
 
- <button class="button secondary" id="downloadBtn" disabled>
-  ↓ &nbsp; DOWNLOAD RESULT
- </button>
-</div>
-
+ <div class="result-actions" id="resultActions" style="display:none">
+  <button class="primary" id="downloadBtn">↓ DOWNLOAD HD</button>
+  <button class="secondary" id="openBtn">OPEN IMAGE</button>
+ </div>
 </section>
 
 <div class="info">
- <strong>✦ About Clarity AI</strong><br>
- Image enhancement is processed in your browser using an open-source AI model.
- Internet access is required to load the AI engine. Processing speed depends on your device.
- </div>
-
-<footer class="footer">
- DESIGNED WITH PRECISION &nbsp; · &nbsp; <span>BY LUZYVERZ</span>
-</footer>
+ <strong>✦ LUZYVERZ AI ENGINE</strong><br>
+ Powered by an open-source ESRGAN neural network.
+ Processing happens locally in your browser.
+ Large images may take longer and require more device memory.
+ AI-generated details are estimates, not guaranteed recovery of the original details.
+</div>
 
 </main>
 
+<footer>
+ LUZYVERZ AI UPSCALER &nbsp; // &nbsp; <b>BY LUZYVERZ</b>
+</footer>
+
 <script>
-const fileInput=document.getElementById("fileInput");
-const original=document.getElementById("original");
-const result=document.getElementById("result");
-const originalArea=document.getElementById("originalArea");
-const dropzone=document.getElementById("dropzone");
-const enhanceBtn=document.getElementById("enhanceBtn");
-const downloadBtn=document.getElementById("downloadBtn");
-const statusText=document.getElementById("status");
-const progress=document.getElementById("progress");
+const $ = id => document.getElementById(id);
 
-let upscaler=null;
-let currentFile=null;
+let upscaler = null;
+let originalURL = null;
+let resultData = null;
+let startedAt = 0;
+let timerInterval = null;
 
-function setStatus(message,value){
- statusText.textContent=message;
- progress.style.width=value+"%";
+function setStep(active){
+ ["step1","step2","step3"].forEach((id,index)=>{
+  $(id).classList.toggle("active",index+1<=active);
+ });
 }
 
-function chooseFile(){
- fileInput.click();
+function updateProgress(value,message){
+ const v=Math.max(0,Math.min(100,value));
+ $("barFill").style.width=v+"%";
+ $("percent").textContent=Math.round(v)+"%";
+ $("processStatus").textContent=message;
 }
 
-document.getElementById("chooseBtn").addEventListener("click",chooseFile);
+function startTimer(){
+ clearInterval(timerInterval);
+ startedAt=Date.now();
+ timerInterval=setInterval(()=>{
+  $("timer").textContent=((Date.now()-startedAt)/1000).toFixed(1)+"s";
+ },100);
+}
 
-fileInput.addEventListener("change",function(){
- const file=this.files[0];
+function stopTimer(){
+ clearInterval(timerInterval);
+}
+
+function clearResult(){
+ resultData=null;
+ $("compare").style.display="none";
+ $("compareControls").style.display="none";
+ $("placeholder").style.display="flex";
+ $("resultMeta").style.display="none";
+ $("resultActions").style.display="none";
+}
+
+function loadFile(file){
  if(!file)return;
 
  if(!file.type.startsWith("image/")){
-  setStatus("Please select a valid image.",0);
+  alert("Pilih file gambar yang valid.");
   return;
  }
 
- currentFile=file;
- const url=URL.createObjectURL(file);
+ if(originalURL)URL.revokeObjectURL(originalURL);
 
- original.src=url;
- originalArea.style.display="flex";
- dropzone.style.display="none";
+ originalURL=URL.createObjectURL(file);
 
- result.style.display="none";
- document.getElementById("resultEmpty").style.display="flex";
+ $("imageUrl").value=originalURL;
+ $("dropzone").innerHTML=
+  '<div class="upload-icon">✓</div>'+
+  '<strong>'+escapeText(file.name)+'</strong>'+
+  '<p>Image successfully selected</p>';
 
- enhanceBtn.disabled=false;
- downloadBtn.disabled=true;
- setStatus("Image ready for enhancement.",0);
+ $("upscaleBtn").disabled=false;
+ $("process").style.display="none";
+ clearResult();
+ setStep(2);
+}
+
+function escapeText(text){
+ return String(text).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+$("fileInput").addEventListener("change",e=>{
+ loadFile(e.target.files[0]);
 });
 
-async function loadAI(){
+$("dropzone").addEventListener("dragover",e=>{
+ e.preventDefault();
+ $("dropzone").classList.add("drag");
+});
+
+$("dropzone").addEventListener("dragleave",()=>{
+ $("dropzone").classList.remove("drag");
+});
+
+$("dropzone").addEventListener("drop",e=>{
+ e.preventDefault();
+ $("dropzone").classList.remove("drag");
+ loadFile(e.dataTransfer.files[0]);
+});
+
+$("resetBtn").addEventListener("click",()=>{
+ $("fileInput").value="";
+ $("imageUrl").value="";
+ $("dropzone").innerHTML=
+  '<div class="upload-icon">↥</div>'+
+  '<strong>Click or drop your image here</strong>'+
+  '<p>Upload a photo from your device<br>JPG · PNG · WEBP</p>';
+
+ if(originalURL)URL.revokeObjectURL(originalURL);
+ originalURL=null;
+
+ $("upscaleBtn").disabled=true;
+ $("process").style.display="none";
+ clearResult();
+ setStep(1);
+});
+
+async function getUpscaler(){
  if(upscaler)return upscaler;
 
- setStatus("Loading AI engine...",10);
-
  if(!window.tf || !window.Upscaler || !window.DefaultUpscalerJSModel){
-  throw new Error("AI library unavailable. Check your internet connection.");
+  throw new Error("AI library gagal dimuat. Periksa koneksi internet.");
  }
+
+ $("processTitle").textContent="Loading AI model...";
+ updateProgress(8,"Loading TensorFlow engine");
 
  await tf.ready();
 
@@ -475,29 +725,105 @@ async function loadAI(){
  return upscaler;
 }
 
-enhanceBtn.addEventListener("click",async()=>{
- if(!currentFile)return;
+$("upscaleBtn").addEventListener("click",async()=>{
+ if(!originalURL)return;
 
- enhanceBtn.disabled=true;
- downloadBtn.disabled=true;
+ $("upscaleBtn").disabled=true;
+ $("process").style.display="block";
+ $("processTitle").textContent="Initializing AI...";
+ $("placeholder").style.display="flex";
+ $("placeholder").innerHTML="<b>✧</b><strong style='font-size:12px'>AI is processing your image</strong><p>Please keep this page open.</p>";
+
+ setStep(3);
+ startTimer();
 
  try{
-  const ai=await loadAI();
+  const ai=await getUpscaler();
 
-  setStatus("Analyzing image...",20);
+  const image=new Image();
+  image.src=originalURL;
 
-  const output=await ai.upscale(original,{
+  await new Promise((resolve,reject)=>{
+   image.onload=resolve;
+   image.onerror=reject;
+  });
+
+  updateProgress(20,"Analyzing original image");
+
+  const output=await ai.upscale(image,{
    patchSize:64,
    progress:p=>{
-    setStatus("Enhancing image... "+Math.round(p*100)+"%",20+p*75);
+    updateProgress(20+p*75,"AI reconstructing image details");
    }
   });
 
-  result.src=output;
-  result.style.display="block";
-  document.getElementById("resultEmpty").style.display="none";
+  resultData=output;
 
-  setStatus("Enhancement complete.",100);
+  $("beforeImg").src=originalURL;
+  $("afterImg").src=output;
+
+  const probe=new Image();
+  probe.src=output;
+
+  await new Promise((resolve,reject)=>{
+   probe.onload=resolve;
+   probe.onerror=reject;
+  });
+
+  $("dimensions").textContent=
+   "Resolution: "+probe.naturalWidth+" × "+probe.naturalHeight+" px";
+
+  $("compare").style.display="block";
+  $("compareControls").style.display="block";
+  $("placeholder").style.display="none";
+  $("resultMeta").style.display="flex";
+  $("resultActions").style.display="flex";
+
+  updateProgress(100,"Upscale completed successfully");
+  $("processTitle").textContent="Completed";
+  setStep(3);
+
+ }catch(error){
+  console.error(error);
+  $("processTitle").textContent="Processing failed";
+  updateProgress(0,error.message || "Unknown error");
+  $("placeholder").innerHTML=
+   "<b>!</b><strong style='font-size:12px'>Upscale failed</strong>"+
+   "<p>Try a smaller image or reload the page.</p>";
+ }finally{
+  stopTimer();
+  $("upscaleBtn").disabled=false;
+ }
+});
+
+function updateCompare(){
+ const value=$("compareRange").value;
+ $("afterImg").style.clipPath=`inset(0 ${100-value}% 0 0)`;
+ $("dividerLine").style.left=value+"%";
+ $("handle").style.left=value+"%";
+}
+
+$("compareRange").addEventListener("input",updateCompare);
+
+$("downloadBtn").addEventListener("click",()=>{
+ if(!resultData)return;
+
+ const a=document.createElement("a");
+ a.href=resultData;
+ a.download="LUZYVERZ-AI-UPSCALED.png";
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+});
+
+$("openBtn").addEventListener("click",()=>{
+ if(resultData)window.open(resultData,"_blank");
+});
+</script>
+
+</body>
+</html>
+("Enhancement complete.",100);
   downloadBtn.disabled=false;
 
  }catch(error){
