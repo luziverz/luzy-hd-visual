@@ -4,10 +4,19 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LUZYVERZ HD ENHANCER</title>
+<title>LUZYVERZ CLARITY</title>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --purple: #a855f7;
+  --light: #c084fc;
+  --bg: #09070e;
+  --panel: #14101d;
+  --border: #30213f;
+  --muted: #91869d;
+}
 
 * {
   margin: 0;
@@ -16,155 +25,178 @@
 }
 
 body {
-  background: #08080d;
+  background: var(--bg);
   color: white;
-  font-family: 'Inter', Arial, sans-serif;
+  font-family: Inter, Arial, sans-serif;
   min-height: 100vh;
 }
 
-:root {
-  --purple: #9b6cff;
-  --blue: #5b8cff;
-  --muted: #858596;
-  --panel: #111119;
-  --border: #252535;
+button, select {
+  font-family: inherit;
 }
 
 header {
-  padding: 22px 7%;
+  height: 72px;
+  padding: 0 6%;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid #20202b;
+  justify-content: space-between;
+  border-bottom: 1px solid #261a32;
+  background: rgba(9,7,14,.95);
 }
 
 .logo {
   font-size: 19px;
-  font-weight: 800;
+  font-weight: 900;
   letter-spacing: 2px;
 }
 
 .logo span {
-  color: var(--purple);
+  color: var(--light);
 }
 
-.brand {
-  color: #888;
-  font-size: 10px;
+.header-right {
+  font-size: 9px;
   letter-spacing: 2px;
+  color: #a89bb5;
 }
 
 .hero {
   text-align: center;
-  padding: 65px 20px 35px;
+  padding: 65px 18px 40px;
+  position: relative;
+  overflow: hidden;
 }
 
-.tag {
+.hero:before {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 200px;
+  background: #7826b5;
+  filter: blur(120px);
+  opacity: .22;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.hero-content {
+  position: relative;
+}
+
+.hero-tag {
   display: inline-block;
-  padding: 8px 15px;
-  border: 1px solid #40305e;
-  background: #1b122b;
-  color: #c7a9ff;
+  color: #d8b4fe;
+  background: #251333;
+  border: 1px solid #57326e;
+  padding: 9px 16px;
   border-radius: 30px;
-  font-size: 10px;
+  font-size: 9px;
   letter-spacing: 2px;
-  margin-bottom: 22px;
+  margin-bottom: 23px;
 }
 
 .hero h1 {
-  font-size: clamp(32px, 7vw, 55px);
-  font-weight: 800;
-  letter-spacing: -2px;
-  line-height: 1.15;
+  font-size: clamp(35px,8vw,62px);
+  font-weight: 900;
+  letter-spacing: -3px;
 }
 
 .hero h1 span {
-  background: linear-gradient(90deg,#a36bff,#5c9bff);
+  background: linear-gradient(100deg,#c084fc,#9333ea,#e879f9);
   -webkit-background-clip: text;
   color: transparent;
 }
 
 .hero p {
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12px;
+  line-height: 1.9;
   margin-top: 15px;
-  line-height: 1.8;
 }
 
 .container {
   max-width: 850px;
-  padding: 15px;
   margin: auto;
+  padding: 10px 16px 50px;
 }
 
 .panel {
-  background: var(--panel);
+  background: linear-gradient(145deg,#181220,#100d16);
   border: 1px solid var(--border);
-  border-radius: 18px;
-  padding: 22px;
-  margin-bottom: 18px;
+  border-radius: 17px;
+  padding: 21px;
+  margin-bottom: 16px;
 }
 
-.panel-title {
-  font-size: 13px;
-  font-weight: 700;
-  margin-bottom: 17px;
-  letter-spacing: .5px;
+.section-title {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 19px;
+}
+
+.section-title span {
+  color: var(--light);
+  margin-right: 8px;
 }
 
 .tabs {
   display: flex;
   gap: 10px;
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .tab {
   flex: 1;
-  background: #191923;
-  border: 1px solid #303040;
-  color: #999;
-  border-radius: 10px;
   padding: 13px;
+  background: #1b1622;
+  color: #93879f;
+  border: 1px solid #382a46;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 700;
   cursor: pointer;
-  font-size: 12px;
-  font-weight: 600;
 }
 
 .tab.active {
-  background: #281b40;
-  color: #c6a4ff;
+  background: #351c4b;
   border-color: var(--purple);
+  color: #e9d5ff;
 }
 
 .upload {
-  border: 1px dashed #554078;
-  background: linear-gradient(145deg,#171322,#10101a);
-  border-radius: 15px;
+  display: block;
   padding: 40px 15px;
   text-align: center;
+  border: 1px dashed #75439a;
+  border-radius: 14px;
+  background: linear-gradient(145deg,#21152c,#130e1b);
   cursor: pointer;
   transition: .3s;
 }
 
 .upload:hover {
-  border-color: var(--purple);
-  background: #1c1729;
+  border-color: #d8b4fe;
+  background: #251832;
 }
 
 .upload-icon {
-  font-size: 37px;
-  margin-bottom: 14px;
+  font-size: 35px;
+  color: #c084fc;
+  margin-bottom: 15px;
 }
 
 .upload h3 {
-  font-size: 14px;
+  font-size: 13px;
   margin-bottom: 9px;
 }
 
 .upload p {
-  color: var(--muted);
-  font-size: 11px;
-  line-height: 1.7;
+  color: #92869d;
+  font-size: 10px;
+  line-height: 1.8;
 }
 
 .upload input {
@@ -172,10 +204,10 @@ header {
 }
 
 .file-name {
-  color: #b99aff;
-  font-size: 11px;
+  color: #d8b4fe;
+  font-size: 10px;
   margin-top: 13px;
-  word-break: break-all;
+  overflow-wrap: anywhere;
 }
 
 .settings {
@@ -185,53 +217,56 @@ header {
 }
 
 .setting {
-  background: #191923;
-  border: 1px solid #2c2c3b;
-  border-radius: 12px;
-  padding: 15px;
+  background: #1b1622;
+  border: 1px solid #382a46;
+  border-radius: 11px;
+  padding: 14px;
 }
 
 .setting label {
   display: block;
-  font-size: 11px;
-  color: #aaa;
-  margin-bottom: 12px;
+  font-size: 10px;
+  color: #b4a6c0;
+  margin-bottom: 11px;
 }
 
 .setting select {
   width: 100%;
-  background: #101018;
-  border: 1px solid #393949;
-  color: white;
   padding: 11px;
+  border: 1px solid #463451;
+  background: #100d16;
+  color: white;
   border-radius: 8px;
   outline: none;
-  font-size: 12px;
+  font-size: 11px;
 }
 
-.enhance-btn {
+.main-btn {
   width: 100%;
-  border: none;
-  background: linear-gradient(100deg,#9255ee,#536ef1);
-  color: white;
+  margin-top: 19px;
   padding: 16px;
-  border-radius: 11px;
-  font-size: 13px;
-  font-weight: 700;
+  border: 0;
+  border-radius: 10px;
+  background: linear-gradient(100deg,#9333ea,#c026d3);
+  color: white;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
   cursor: pointer;
-  margin-top: 18px;
-  transition: .3s;
+  box-shadow: 0 5px 25px #9224b52b;
 }
 
-.enhance-btn:hover {
-  opacity: .85;
-  transform: translateY(-2px);
-}
-
-.enhance-btn:disabled {
+.main-btn:disabled {
   opacity: .5;
   cursor: wait;
-  transform: none;
+}
+
+.status {
+  text-align: center;
+  font-size: 10px;
+  color: #c084fc;
+  margin-top: 14px;
+  line-height: 1.7;
 }
 
 .preview {
@@ -240,83 +275,81 @@ header {
 
 .preview-media {
   width: 100%;
-  max-height: 400px;
-  background: #050505;
-  border-radius: 12px;
+  max-height: 450px;
   object-fit: contain;
+  border-radius: 11px;
+  background: black;
 }
 
-.preview-info {
-  color: #999;
-  font-size: 11px;
-  margin-top: 12px;
-  line-height: 1.7;
-}
-
-.download-btn {
-  display: block;
-  width: 100%;
-  text-align: center;
-  background: #211a32;
-  border: 1px solid #65459a;
-  color: #d4baff;
-  padding: 14px;
-  border-radius: 10px;
-  text-decoration: none;
-  font-size: 12px;
-  font-weight: 700;
-  margin-top: 15px;
-}
-
-.status {
-  font-size: 11px;
-  color: #b99aff;
-  text-align: center;
-  margin-top: 13px;
-  line-height: 1.6;
-}
-
-.note {
-  color: #777;
+.result-info {
+  color: #a99bb3;
   font-size: 10px;
   line-height: 1.8;
-  margin-top: 15px;
+  margin-top: 12px;
+}
+
+.download {
+  display: block;
+  text-align: center;
+  padding: 15px;
+  border: 1px solid #7845a1;
+  background: #281735;
+  color: #e9d5ff;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 11px;
+  font-weight: 800;
+  margin-top: 16px;
+}
+
+.warning {
+  background: #1c1422;
+  border: 1px solid #473050;
+  border-radius: 11px;
+  padding: 14px;
+  color: #b6a6c1;
+  font-size: 10px;
+  line-height: 1.9;
+  margin-top: 17px;
+}
+
+.warning strong {
+  color: #d8b4fe;
 }
 
 footer {
+  border-top: 1px solid #261a32;
   text-align: center;
-  padding: 35px 15px;
-  border-top: 1px solid #20202b;
-  margin-top: 40px;
+  padding: 32px 15px;
 }
 
 footer h3 {
   font-size: 14px;
-  letter-spacing: 3px;
+  letter-spacing: 4px;
 }
 
 footer p {
-  color: #666;
   font-size: 9px;
-  margin-top: 10px;
+  color: #766a80;
   letter-spacing: 2px;
+  margin-top: 10px;
 }
 
 @media(max-width:500px) {
   header {
-    padding: 20px;
+    padding: 0 19px;
   }
 
-  .brand {
-    font-size: 8px;
-  }
-
-  .hero {
-    padding-top: 50px;
+  .logo {
+    font-size: 16px;
   }
 
   .panel {
     padding: 16px;
+  }
+
+  .hero {
+    padding-top: 50px;
   }
 }
 </style>
@@ -326,40 +359,42 @@ footer p {
 
 <header>
   <div class="logo">LUZY<span>VERZ.</span></div>
-  <div class="brand">BY: LUZYVERZ</div>
+  <div class="header-right">BY LUZYVERZ</div>
 </header>
 
 <section class="hero">
-  <div class="tag">✦ AI STYLE ENHANCER</div>
-  <h1>MAKE IT <span>HD.</span></h1>
-  <p>
-    Upgrade your photos and videos.<br>
-    Enhance resolution and sharpen your visuals.
-  </p>
+  <div class="hero-content">
+    <div class="hero-tag">✦ VISUAL QUALITY STUDIO</div>
+    <h1>LUZYVERZ<br><span>CLARITY.</span></h1>
+    <p>
+      Bring your visuals to a higher resolution.<br>
+      Sharper images. Cleaner videos. Better quality.
+    </p>
+  </div>
 </section>
 
 <main class="container">
 
   <section class="panel">
 
-    <div class="panel-title">01 / SELECT MEDIA</div>
+    <div class="section-title">
+      <span>01</span> SELECT YOUR MEDIA
+    </div>
 
     <div class="tabs">
-      <button class="tab active" id="imageTab" onclick="switchMode('image')">
-        ▧ IMAGE
-      </button>
+      <button class="tab active" id="imageTab"
+        onclick="switchMode('image')">▧ PHOTO</button>
 
-      <button class="tab" id="videoTab" onclick="switchMode('video')">
-        ▷ VIDEO
-      </button>
+      <button class="tab" id="videoTab"
+        onclick="switchMode('video')">▷ VIDEO</button>
     </div>
 
     <label class="upload" for="fileInput">
-      <div class="upload-icon">✦</div>
-      <h3>Upload Your Media</h3>
+      <div class="upload-icon">✧</div>
+      <h3>Choose Your File</h3>
       <p>
-        Tap to select your image or video<br>
-        JPG, PNG, WEBP / MP4, WEBM
+        Click here to upload your media<br>
+        Select an image or video from your device
       </p>
       <div class="file-name" id="fileName"></div>
       <input type="file" id="fileInput" accept="image/*">
@@ -369,21 +404,23 @@ footer p {
 
   <section class="panel">
 
-    <div class="panel-title">02 / ENHANCEMENT SETTINGS</div>
+    <div class="section-title">
+      <span>02</span> ENHANCEMENT SETTINGS
+    </div>
 
     <div class="settings">
 
       <div class="setting">
-        <label>Resolution</label>
+        <label>UPSCALE QUALITY</label>
         <select id="scale">
           <option value="2">2X HD</option>
-          <option value="3">3X ULTRA HD</option>
-          <option value="4">4X MAX HD</option>
+          <option value="3">3X UHD</option>
+          <option value="4">4X ULTRA</option>
         </select>
       </div>
 
       <div class="setting">
-        <label>Sharpness</label>
+        <label>SHARPNESS</label>
         <select id="sharpness">
           <option value="0">Natural</option>
           <option value="0.3">Low</option>
@@ -394,31 +431,36 @@ footer p {
 
     </div>
 
-    <button class="enhance-btn" id="enhanceBtn" onclick="enhance()">
-      ✦ ENHANCE NOW
+    <button class="main-btn" id="enhanceBtn" onclick="enhance()">
+      ✦ ENHANCE QUALITY
     </button>
 
     <div class="status" id="status">
-      Ready to enhance your media.
+      Ready to process your media.
     </div>
 
-    <p class="note">
-      Note: This browser-based tool resizes and sharpens media.
-      It does not use a trained AI restoration model.
-    </p>
+    <div class="warning">
+      <strong>ⓘ INFORMATION</strong><br>
+      Browser processing enlarges and sharpens media.
+      It does not reconstruct missing details like a trained
+      AI super-resolution model. Video export is WebM and
+      may not work in every mobile browser.
+    </div>
 
   </section>
 
   <section class="panel preview" id="preview">
 
-    <div class="panel-title">03 / ENHANCED RESULT</div>
+    <div class="section-title">
+      <span>03</span> YOUR HD RESULT
+    </div>
 
     <div id="resultArea"></div>
 
-    <div class="preview-info" id="resultInfo"></div>
+    <div class="result-info" id="resultInfo"></div>
 
-    <a class="download-btn" id="downloadBtn" href="#" download>
-      ↓ DOWNLOAD HD RESULT
+    <a class="download" id="downloadBtn" href="#">
+      ↓ DOWNLOAD RESULT
     </a>
 
   </section>
@@ -427,7 +469,8 @@ footer p {
 
 <footer>
   <h3>LUZYVERZ</h3>
-  <p>CREATIVE DIGITAL EXPERIENCE © 2026</p>
+  <p>CREATED WITH PRECISION © 2026</p>
+  <p>BY: LUZYVERZ</p>
 </footer>
 
 <script>
@@ -435,21 +478,30 @@ footer p {
 let mode = "image";
 let selectedFile = null;
 let resultURL = null;
+let busy = false;
 
 const fileInput = document.getElementById("fileInput");
-const fileName = document.getElementById("fileName");
 const statusText = document.getElementById("status");
 const enhanceBtn = document.getElementById("enhanceBtn");
 
 function switchMode(type) {
+
+  if (busy) return;
+
   mode = type;
 
-  document.getElementById("imageTab").classList.toggle("active", type === "image");
-  document.getElementById("videoTab").classList.toggle("active", type === "video");
+  document.getElementById("imageTab").classList.toggle(
+    "active", type === "image"
+  );
+
+  document.getElementById("videoTab").classList.toggle(
+    "active", type === "video"
+  );
 
   fileInput.value = "";
   selectedFile = null;
-  fileName.textContent = "";
+
+  document.getElementById("fileName").textContent = "";
 
   fileInput.accept = type === "image"
     ? "image/*"
@@ -457,38 +509,42 @@ function switchMode(type) {
 
   document.getElementById("preview").style.display = "none";
 
-  statusText.textContent = "Ready to enhance your media.";
+  statusText.textContent = "Ready to process your media.";
 }
 
 fileInput.addEventListener("change", function() {
 
-  selectedFile = this.files[0];
+  const file = this.files[0];
 
-  if (!selectedFile) return;
+  if (!file) return;
 
-  const isImage = selectedFile.type.startsWith("image/");
-  const isVideo = selectedFile.type.startsWith("video/");
+  const valid = mode === "image"
+    ? file.type.startsWith("image/")
+    : file.type.startsWith("video/");
 
-  if ((mode === "image" && !isImage) ||
-      (mode === "video" && !isVideo)) {
-
-    alert("File tidak sesuai dengan mode yang dipilih.");
+  if (!valid) {
+    alert("File tidak sesuai dengan mode.");
     this.value = "";
-    selectedFile = null;
     return;
   }
 
-  fileName.textContent = "✓ " + selectedFile.name;
+  selectedFile = file;
+
+  document.getElementById("fileName").textContent =
+    "✓ " + file.name;
 
   document.getElementById("preview").style.display = "none";
 
-  statusText.textContent = "Media ready to enhance.";
+  statusText.textContent = "File successfully selected.";
+
 });
 
 function enhance() {
 
+  if (busy) return;
+
   if (!selectedFile) {
-    alert("Silakan upload gambar atau video terlebih dahulu.");
+    alert("Upload gambar atau video terlebih dahulu.");
     return;
   }
 
@@ -499,6 +555,14 @@ function enhance() {
   }
 }
 
+function setBusy(value) {
+  busy = value;
+  enhanceBtn.disabled = value;
+  enhanceBtn.textContent = value
+    ? "PROCESSING..."
+    : "✦ ENHANCE QUALITY";
+}
+
 function showResult(url, type, info, filename) {
 
   if (resultURL) URL.revokeObjectURL(resultURL);
@@ -506,10 +570,11 @@ function showResult(url, type, info, filename) {
   resultURL = url;
 
   const area = document.getElementById("resultArea");
+  area.replaceChildren();
 
-  area.innerHTML = "";
-
-  const media = document.createElement(type === "image" ? "img" : "video");
+  const media = document.createElement(
+    type === "image" ? "img" : "video"
+  );
 
   media.className = "preview-media";
   media.src = url;
@@ -524,30 +589,30 @@ function showResult(url, type, info, filename) {
   document.getElementById("resultInfo").textContent = info;
 
   const download = document.getElementById("downloadBtn");
-
   download.href = url;
   download.download = filename;
 
   document.getElementById("preview").style.display = "block";
 
   document.getElementById("preview").scrollIntoView({
-    behavior: "smooth",
-    block: "start"
+    behavior: "smooth"
   });
 }
 
-/* IMAGE ENHANCER */
+/* IMAGE PROCESSING */
 
 async function enhanceImage() {
 
-  enhanceBtn.disabled = true;
-  statusText.textContent = "Processing image...";
+  setBusy(true);
+  statusText.textContent = "Enhancing image...";
+
+  let sourceURL;
 
   try {
 
     const img = new Image();
 
-    const sourceURL = URL.createObjectURL(selectedFile);
+    sourceURL = URL.createObjectURL(selectedFile);
 
     await new Promise((resolve, reject) => {
       img.onload = resolve;
@@ -558,10 +623,17 @@ async function enhanceImage() {
     const scale = Number(document.getElementById("scale").value);
     const sharp = Number(document.getElementById("sharpness").value);
 
+    const width = img.naturalWidth * scale;
+    const height = img.naturalHeight * scale;
+
+    if (width * height > 24000000) {
+      throw new Error("Ukuran hasil terlalu besar untuk browser HP.");
+    }
+
     const canvas = document.createElement("canvas");
 
-    canvas.width = img.naturalWidth * scale;
-    canvas.height = img.naturalHeight * scale;
+    canvas.width = width;
+    canvas.height = height;
 
     const ctx = canvas.getContext("2d", {
       willReadFrequently: true
@@ -570,18 +642,13 @@ async function enhanceImage() {
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
 
-    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, width, height);
 
     if (sharp > 0) {
 
-      const imageData = ctx.getImageData(
-        0, 0, canvas.width, canvas.height
-      );
-
-      const src = imageData.data;
-      const output = new Uint8ClampedArray(src);
-      const width = canvas.width;
-      const height = canvas.height;
+      const original = ctx.getImageData(0, 0, width, height);
+      const src = original.data;
+      const out = new Uint8ClampedArray(src);
 
       for (let y = 1; y < height - 1; y++) {
 
@@ -599,67 +666,66 @@ async function enhanceImage() {
               src[i - width * 4 + c] +
               src[i + width * 4 + c];
 
-            const sharpened =
-              center + sharp * (center - neighbors / 4);
-
-            output[i + c] = Math.max(
-              0, Math.min(255, sharpened)
-            );
+            out[i + c] = Math.max(0, Math.min(
+              255,
+              center + sharp * (center - neighbors / 4)
+            ));
           }
         }
       }
 
       ctx.putImageData(
-        new ImageData(output, width, height), 0, 0
+        new ImageData(out, width, height), 0, 0
       );
     }
 
-    const blob = await new Promise(resolve =>
-      canvas.toBlob(resolve, "image/png")
-    );
+    const blob = await new Promise(resolve => {
+      canvas.toBlob(resolve, "image/png");
+    });
 
-    if (!blob) throw new Error("Export failed");
+    if (!blob) throw new Error("Gagal membuat hasil gambar.");
 
     const url = URL.createObjectURL(blob);
 
     showResult(
       url,
       "image",
-      `Original: ${img.naturalWidth} × ${img.naturalHeight} px | Result: ${canvas.width} × ${canvas.height} px`,
-      "luzyverz-hd.png"
+      `Original: ${img.naturalWidth} × ${img.naturalHeight} px | Result: ${width} × ${height} px`,
+      "luzyverz-clarity.png"
     );
 
-    URL.revokeObjectURL(sourceURL);
-
-    statusText.textContent = "✓ Image enhancement complete!";
+    statusText.textContent = "✓ IMAGE PROCESSING COMPLETE";
 
   } catch (error) {
 
-    statusText.textContent = "Error: " + error.message;
+    statusText.textContent = error.message;
 
   } finally {
 
-    enhanceBtn.disabled = false;
+    if (sourceURL) URL.revokeObjectURL(sourceURL);
 
+    setBusy(false);
   }
 }
 
-/* VIDEO ENHANCER */
+/* VIDEO PROCESSING */
 
 async function enhanceVideo() {
 
-  enhanceBtn.disabled = true;
+  setBusy(true);
 
   let video;
-  let recorder;
   let stream;
   let animationId;
+  let inputURL;
+  let recorder;
 
   try {
 
-    const inputURL = URL.createObjectURL(selectedFile);
+    const scale = Number(document.getElementById("scale").value);
 
     video = document.createElement("video");
+    inputURL = URL.createObjectURL(selectedFile);
 
     video.src = inputURL;
     video.muted = true;
@@ -670,40 +736,35 @@ async function enhanceVideo() {
       video.onerror = reject;
     });
 
-    const scale = Number(document.getElementById("scale").value);
+    if (!video.captureStream && !video.mozCaptureStream) {
+      throw new Error("Browser tidak mendukung pemrosesan video ini.");
+    }
 
     const canvas = document.createElement("canvas");
 
-    canvas.width = Math.round(video.videoWidth * scale);
-    canvas.height = Math.round(video.videoHeight * scale);
+    canvas.width = video.videoWidth * scale;
+    canvas.height = video.videoHeight * scale;
+
+    if (canvas.width * canvas.height > 12000000) {
+      throw new Error("Resolusi video terlalu besar untuk browser HP.");
+    }
 
     const ctx = canvas.getContext("2d");
 
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
 
-    const fps = 24;
+    const canvasStream = canvas.captureStream(24);
 
-    function drawFrame() {
-
-      if (video.paused || video.ended) return;
-
-      ctx.drawImage(
-        video, 0, 0, canvas.width, canvas.height
-      );
-
-      animationId = requestAnimationFrame(drawFrame);
-    }
-
-    const videoStream = canvas.captureStream(fps);
-
-    const originalStream = video.captureStream();
+    const originalStream = video.captureStream
+      ? video.captureStream()
+      : video.mozCaptureStream();
 
     originalStream.getAudioTracks().forEach(track => {
-      videoStream.addTrack(track);
+      canvasStream.addTrack(track);
     });
 
-    stream = videoStream;
+    stream = canvasStream;
 
     const mimeType = [
       "video/webm;codecs=vp9,opus",
@@ -712,26 +773,23 @@ async function enhanceVideo() {
     ].find(type => MediaRecorder.isTypeSupported(type));
 
     if (!mimeType) {
-      throw new Error("Browser tidak mendukung ekspor video WebM.");
+      throw new Error("Ekspor WebM tidak didukung.");
     }
 
     const chunks = [];
 
     recorder = new MediaRecorder(stream, {
-      mimeType: mimeType,
+      mimeType,
       videoBitsPerSecond: 8000000
     });
 
-    recorder.ondataavailable = e => {
-      if (e.data.size) chunks.push(e.data);
+    recorder.ondataavailable = event => {
+      if (event.data.size) chunks.push(event.data);
     };
 
-    const recordingDone = new Promise(resolve => {
+    const finished = new Promise(resolve => {
       recorder.onstop = resolve;
     });
-
-    statusText.textContent =
-      "Processing video... Jangan tutup halaman.";
 
     video.currentTime = 0;
 
@@ -743,9 +801,21 @@ async function enhanceVideo() {
 
     recorder.start();
 
-    await video.play();
+    const draw = () => {
 
-    drawFrame();
+      if (video.paused || video.ended) return;
+
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+
+      animationId = requestAnimationFrame(draw);
+    };
+
+    video.play();
+
+    draw();
+
+    statusText.textContent =
+      "Processing video. Keep this page open...";
 
     await new Promise(resolve => {
       video.onended = resolve;
@@ -755,7 +825,7 @@ async function enhanceVideo() {
 
     recorder.stop();
 
-    await recordingDone;
+    await finished;
 
     stream.getTracks().forEach(track => track.stop());
 
@@ -769,17 +839,18 @@ async function enhanceVideo() {
       url,
       "video",
       `Resolution: ${canvas.width} × ${canvas.height} px | Format: WebM`,
-      "luzyverz-hd.webm"
+      "luzyverz-clarity.webm"
     );
 
-    video.pause();
-    URL.revokeObjectURL(inputURL);
-
-    statusText.textContent = "✓ Video enhancement complete!";
+    statusText.textContent = "✓ VIDEO PROCESSING COMPLETE";
 
   } catch (error) {
 
-    if (video) video.pause();
+    statusText.textContent = error.message;
+
+    if (recorder && recorder.state !== "inactive") {
+      recorder.stop();
+    }
 
     if (stream) {
       stream.getTracks().forEach(track => track.stop());
@@ -787,17 +858,13 @@ async function enhanceVideo() {
 
     if (animationId) cancelAnimationFrame(animationId);
 
-    if (recorder && recorder.state !== "inactive") {
-      recorder.stop();
-    }
-
-    statusText.textContent =
-      "Video error: " + error.message;
-
   } finally {
 
-    enhanceBtn.disabled = false;
+    if (video) video.pause();
 
+    if (inputURL) URL.revokeObjectURL(inputURL);
+
+    setBusy(false);
   }
 }
 
